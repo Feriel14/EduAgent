@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eduagent
+      POSTGRES_PASSWORD: eduagent
+      POSTGRES_DB: eduagent
+    ports:
+      - "5432:5432"
+    volumes:
+      - eduagent_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eduagent -d eduagent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      EDUAGENT_ENV: development
+      EDUAGENT_DEBUG: "true"
+      EDUAGENT_DATABASE_URL: postgresql+asyncpg://eduagent:eduagent@postgres:5432/eduagent
+      EDUAGENT_REDIS_URL: redis://redis:6379/0
+      EDUAGENT_JWT_SECRET_KEY: ${EDUAGENT_JWT_SECRET_KEY:-dev-secret-change-me}
+      EDUAGENT_LLM_PROVIDER: ${EDUAGENT_LLM_PROVIDER:-groq}
+      EDUAGENT_GROQ_API_KEY: ${EDUAGENT_GROQ_API_KEY:-}
+      EDUAGENT_OLLAMA_BASE_URL: ${EDUAGENT_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      # Nécessaire sur Linux pour que "host.docker.internal" résolve vers
+      # l'hôte (fonctionne nativement sur Docker Desktop Mac/Windows) —
+      # requis si Ollama tourne sur la machine hôte plutôt qu'en conteneur.
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./:/app
+
+volumes:
+  eduagent_pg_data:
+
+# NOTE : il n'y a pas de service "frontend" séparé. Le frontend est servi
+# directement par le service "api" (FastAPI + Jinja2 + fichiers statiques,
+# voir api/web_router.py et api/static/) sur le même port 8000 :
+#   - "/"                          page d'accueil (sélecteur de rôle)
+#   - "/eleve"                     espace élève (tutorat en direct, JS)
+#   - "/enseignant"                espace enseignant (server-rendered)
+#   - "/static/..."                CSS/JS
+#   - "/student/...", "/teacher/..." API JSON (utilisée par le JS élève et
+#                                     réutilisable par tout autre client)

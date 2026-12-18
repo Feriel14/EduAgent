@@ -1,0 +1,61 @@
+{% extends "shell.html" %}
+{% block title %}{{ detail.display_alias }} — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher...</div>
+    <div class="app-topbar-actions">
+        <a href="/enseignant/eleve/{{ detail.student_id }}/taches" class="app-btn app-btn-ghost app-btn-sm">📋 Devoirs</a>
+        <a href="/enseignant/profil" title="Mon profil">
+            {% if teacher.avatar_path %}<img src="{{ teacher.avatar_path }}" class="app-avatar" alt="">{% else %}<span class="app-avatar">{{ teacher.display_name[0]|upper }}</span>{% endif %}
+        </a>
+    </div>
+</div>
+
+<div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.35rem;">
+    <span class="app-avatar app-avatar-lg">{{ detail.display_alias[0]|upper }}</span>
+    <div>
+        <h1 class="app-page-title" style="margin-bottom:0.15rem;">{{ detail.display_alias }}</h1>
+        <span class="app-badge app-badge--student">CE{{ detail.grade_level }}</span>
+    </div>
+</div>
+<p class="app-page-subtitle">Détail de maîtrise et traçabilité XAI (10 derniers événements).</p>
+
+<h2 class="app-section-title">Maîtrise par topic</h2>
+{% if detail.topic_masteries %}
+<div class="app-list" style="margin-bottom:1.75rem;">
+    {% for t in detail.topic_masteries %}
+    <div class="app-list-row">
+        <div class="app-list-row-icon" style="background: {{ 'var(--pastel-pink)' if t.is_at_risk else 'var(--pastel-sage)' }};">{{ topic_label(t.topic)[0] }}</div>
+        <div class="app-list-row-body">
+            <div class="app-list-row-title">{{ topic_label(t.topic) }}</div>
+        </div>
+        <span class="app-badge {{ 'app-badge--risk' if t.is_at_risk else 'app-badge--ok' }}">{{ "%.2f"|format(t.p_known) }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="app-empty">Aucune donnée de maîtrise.</p>
+{% endif %}
+
+<h2 class="app-section-title">Forces &amp; points de vigilance</h2>
+<div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.75rem;">
+    {% for s in detail.strengths %}<span class="app-badge app-badge--ok">💪 {{ topic_label(s) }}</span>{% endfor %}
+    {% for w in detail.weaknesses %}<span class="app-badge app-badge--risk">⚠️ {{ topic_label(w) }}</span>{% endfor %}
+    {% if not detail.strengths and not detail.weaknesses %}
+    <span class="app-empty">Pas encore assez de données.</span>
+    {% endif %}
+</div>
+
+<h2 class="app-section-title">Traçabilité XAI — derniers événements</h2>
+<div class="app-list">
+    {% for e in detail.xai_trace_summary %}
+    <div class="app-card" style="padding: 0.9rem 1.1rem; border-left: 3px solid var(--pastel-blue-deep);">
+        <div class="app-stat-label">{{ e.agent }}</div>
+        <div style="font-weight:600; font-size:0.9rem; margin-top:0.2rem;">{{ e.decision }}</div>
+        <div style="font-size:0.82rem; color:var(--ink-soft); margin-top:0.15rem;">{{ e.reason }}</div>
+    </div>
+    {% else %}
+    <p class="app-empty">Aucun événement enregistré pour cet élève.</p>
+    {% endfor %}
+</div>
+{% endblock %}

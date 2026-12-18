@@ -1,0 +1,70 @@
+{% extends "shell.html" %}
+{% block title %}Tableau de bord — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher...</div>
+    <div class="app-topbar-actions">
+        <a href="/enseignant/classe/{{ dashboard.class_id }}/recommandations" class="app-btn app-btn-ghost app-btn-sm">Recommandations</a>
+        <a href="/enseignant/profil" title="Mon profil">
+            {% if teacher.avatar_path %}<img src="{{ teacher.avatar_path }}" class="app-avatar" alt="">{% else %}<span class="app-avatar">{{ teacher.display_name[0]|upper }}</span>{% endif %}
+        </a>
+    </div>
+</div>
+
+<h1 class="app-page-title">Tableau de bord de classe</h1>
+<p class="app-page-subtitle">Vue agrégée — aucune donnée personnelle au-delà du pseudonyme.</p>
+
+<div class="app-card-grid">
+    <div class="app-card-pastel app-card-pastel--yellow">
+        <div class="app-stat-label">Élèves</div>
+        <div class="app-stat-value">{{ dashboard.student_count }}</div>
+    </div>
+    <div class="app-card-pastel app-card-pastel--pink">
+        <div class="app-stat-label">Maîtrise moyenne</div>
+        <div class="app-stat-value">{{ "%.2f"|format(dashboard.class_average_mastery) }}</div>
+    </div>
+    <div class="app-card-pastel app-card-pastel--sage">
+        <div class="app-stat-label">Topics suivis</div>
+        <div class="app-stat-value">{{ dashboard.mastery_heatmap|length }}</div>
+    </div>
+    <div class="app-card-pastel app-card-pastel--blue">
+        <div class="app-stat-label">Élèves à risque</div>
+        <div class="app-stat-value">{{ dashboard.at_risk_count }}</div>
+    </div>
+</div>
+
+<h2 class="app-section-title">Maîtrise moyenne par topic</h2>
+{% if dashboard.mastery_heatmap %}
+<div class="app-card-grid" style="margin-bottom: 2rem;">
+    {% for topic, value in dashboard.mastery_heatmap.items() %}
+    <div class="app-card-pastel app-card-pastel--{{ ['yellow','pink','sage','blue'][loop.index0 % 4] }}">
+        <div class="app-stat-label">{{ topic_label(topic) }}</div>
+        <div class="app-stat-value">{{ "%.2f"|format(value) }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="app-empty">Aucune donnée de maîtrise disponible pour cette classe.</p>
+{% endif %}
+
+<h2 class="app-section-title">Élèves</h2>
+{% if dashboard.students %}
+<div class="app-list">
+    {% for s in dashboard.students %}
+    <div class="app-list-row">
+        <div class="app-list-row-icon" style="background: {{ 'var(--pastel-pink)' if s.is_at_risk else 'var(--pastel-sage)' }};">{{ s.display_alias[0]|upper }}</div>
+        <div class="app-list-row-body">
+            <a href="/enseignant/eleve/{{ s.student_id }}" class="app-list-row-title" style="text-decoration:none; color:inherit;">{{ s.display_alias }}</a>
+            <div class="app-list-row-meta">
+                {% if s.weakest_topic %}Point faible : {{ topic_label(s.weakest_topic) }}{% endif %}
+                {% if s.strongest_topic %}· Point fort : {{ topic_label(s.strongest_topic) }}{% endif %}
+            </div>
+        </div>
+        <span class="app-badge {{ 'app-badge--risk' if s.is_at_risk else 'app-badge--ok' }}">{{ "%.2f"|format(s.overall_mastery) }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="app-empty">Aucun élève dans cette classe.</p>
+{% endif %}
+{% endblock %}

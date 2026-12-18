@@ -1,0 +1,44 @@
+{% extends "shell.html" %}
+{% block title %}Mon profil — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher...</div>
+</div>
+
+<h1 class="app-page-title">Mon profil</h1>
+<p class="app-page-subtitle">Ton pseudo, ta photo, et ce que tu préfères en maths.</p>
+
+{% if error %}<div class="app-card-pastel app-card-pastel--pink" style="margin-bottom:1.25rem;">{{ error }}</div>{% endif %}
+
+<div class="app-form-row" style="align-items: flex-start;">
+    <div class="app-card" style="flex: 0 0 16rem; text-align:center;">
+        {% if student.avatar_path %}
+        <img src="{{ student.avatar_path }}" class="app-avatar app-avatar-lg" style="margin: 0 auto 1rem;" alt="">
+        {% else %}
+        <span class="app-avatar app-avatar-lg" style="margin: 0 auto 1rem; display:flex;">{{ student.display_alias[0]|upper }}</span>
+        {% endif %}
+        <form method="post" action="/eleve/profil/photo" enctype="multipart/form-data">
+            <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required style="margin-bottom: 0.75rem; font-size: 0.8rem;">
+            <br>
+            <button type="submit" class="app-btn app-btn-ghost app-btn-sm">Changer la photo</button>
+        </form>
+    </div>
+
+    <form method="post" action="/eleve/profil" class="app-card" style="flex: 1; min-width: 18rem;">
+        <div class="app-field">
+            <label class="app-label" for="display_alias">Ton prénom ou surnom</label>
+            <input class="app-input" type="text" id="display_alias" name="display_alias" maxlength="50" required value="{{ student.display_alias }}">
+        </div>
+        <div class="app-field">
+            <label class="app-label" for="favorite_topic">Ton sujet préféré en maths</label>
+            <select class="app-select" id="favorite_topic" name="favorite_topic">
+                <option value="">— Choisis --</option>
+                {% for topic_id, label in topic_labels.items() %}
+                <option value="{{ topic_id }}" {{ "selected" if student.favorite_topic == topic_id else "" }}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="app-btn app-btn-primary">Enregistrer</button>
+    </form>
+</div>
+{% endblock %}

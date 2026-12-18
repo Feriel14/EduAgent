@@ -1,0 +1,79 @@
+{% extends "shell.html" %}
+{% block title %}Mon planning — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher...</div>
+    <div class="app-topbar-actions">
+        <a href="/eleve/profil" title="Mon profil">
+            {% if student and student.avatar_path %}<img src="{{ student.avatar_path }}" class="app-avatar" alt="">{% else %}<span class="app-avatar">{{ display_alias[0]|upper }}</span>{% endif %}
+        </a>
+    </div>
+</div>
+
+<h1 class="app-page-title">Mon planning de révision 🗓️</h1>
+<p class="app-page-subtitle">Organise ton temps de révision dans la semaine, ou laisse l&rsquo;IA te proposer une répartition basée sur tes points faibles.</p>
+
+{% if ai_note %}
+<div class="app-card-pastel app-card-pastel--sage" style="margin-bottom: 1.5rem;">
+    ✨ {{ ai_note }}
+</div>
+{% endif %}
+
+<div class="app-form-row" style="margin-bottom: 1.5rem; align-items: stretch;">
+    <form method="post" action="/eleve/planning/blocs" class="app-card" style="flex:2; min-width: 20rem;">
+        <div class="app-form-row">
+            <div class="app-field">
+                <label class="app-label" for="day_of_week">Jour</label>
+                <select class="app-select" id="day_of_week" name="day_of_week">
+                    <option value="0">Lundi</option>
+                    <option value="1">Mardi</option>
+                    <option value="2">Mercredi</option>
+                    <option value="3">Jeudi</option>
+                    <option value="4">Vendredi</option>
+                    <option value="5">Samedi</option>
+                    <option value="6">Dimanche</option>
+                </select>
+            </div>
+            <div class="app-field">
+                <label class="app-label" for="start_hour">Heure</label>
+                <input class="app-input" type="number" id="start_hour" name="start_hour" min="0" max="23" value="16" style="width:5rem;">
+            </div>
+            <div class="app-field">
+                <label class="app-label" for="duration_minutes">Durée (min)</label>
+                <input class="app-input" type="number" id="duration_minutes" name="duration_minutes" min="5" max="120" value="20" style="width:6rem;">
+            </div>
+            <button type="submit" class="app-btn app-btn-primary">Ajouter ce créneau</button>
+        </div>
+    </form>
+
+    <form method="post" action="/eleve/planning/ia" class="app-card-pastel app-card-pastel--blue" style="flex:1; min-width: 14rem; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+            <div class="app-section-title" style="margin-bottom:0.4rem;">✨ Proposition IA</div>
+            <p style="font-size:0.85rem; margin:0 0 1rem;">Répartit automatiquement du temps sur tes points faibles.</p>
+        </div>
+        <button type="submit" class="app-btn app-btn-primary">Générer une proposition</button>
+    </form>
+</div>
+
+<div class="app-planner-grid">
+    {% for day in days %}
+    <div class="app-planner-day">
+        <div class="app-planner-day-label">{{ day_label(day) }}</div>
+        {% set day_blocks = blocks|selectattr("day_of_week", "equalto", day)|list %}
+        {% if day_blocks %}
+            {% for b in day_blocks %}
+            <div class="app-planner-block {{ 'app-planner-block--ai' if b.source == 'ai' else '' }}">
+                <div class="app-planner-block-time">{{ format_time(b.start_minute) }} · {{ b.duration_minutes }}min</div>
+                {% if b.topic %}<div>{{ topic_label(b.topic) }}</div>{% endif %}
+                <form method="post" action="/eleve/planning/blocs/{{ b.block_id }}/supprimer" style="margin-top:0.3rem;">
+                    <button type="submit" style="border:none; background:none; font-size:0.7rem; color:var(--ink-soft); cursor:pointer; padding:0;">Supprimer</button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <span class="app-empty" style="font-size:0.75rem; padding:0;">—</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

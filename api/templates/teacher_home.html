@@ -1,0 +1,75 @@
+{% extends "shell.html" %}
+{% block title %}Mes classes — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher une classe...</div>
+    <div class="app-topbar-actions">
+        <a href="/enseignant/profil" title="Mon profil">
+            {% if teacher.avatar_path %}<img src="{{ teacher.avatar_path }}" class="app-avatar" alt="">{% else %}<span class="app-avatar">{{ teacher.display_name[0]|upper }}</span>{% endif %}
+        </a>
+    </div>
+</div>
+
+<h1 class="app-page-title">Bonjour, {{ teacher.display_name }} 👋</h1>
+<p class="app-page-subtitle">
+    EduAgent vous souhaite une excellente journée. Vous avez {{ overview.classes|length }} classe{{ 's' if overview.classes|length != 1 else '' }}
+    et {{ overview.all_students|length }} élève{{ 's' if overview.all_students|length != 1 else '' }} au total.
+</p>
+
+<div class="app-card-grid">
+    <div class="app-card-pastel app-card-pastel--yellow">
+        <div class="app-stat-label">Classes</div>
+        <div class="app-stat-value">{{ overview.classes|length }}</div>
+    </div>
+    <div class="app-card-pastel app-card-pastel--pink">
+        <div class="app-stat-label">Élèves (total)</div>
+        <div class="app-stat-value">{{ overview.all_students|length }}</div>
+    </div>
+    <div class="app-card-pastel app-card-pastel--sage">
+        <div class="app-stat-label">Maîtrise moyenne</div>
+        <div class="app-stat-value">
+            {% if overview.classes %}{{ "%.2f"|format((overview.classes|sum(attribute="average_mastery")) / overview.classes|length) }}{% else %}—{% endif %}
+        </div>
+    </div>
+    <div class="app-card-pastel app-card-pastel--blue">
+        <div class="app-stat-label">Élèves à risque</div>
+        <div class="app-stat-value">{{ overview.all_students|selectattr('is_at_risk')|list|length }}</div>
+    </div>
+</div>
+
+<h2 class="app-section-title">Créer une nouvelle classe</h2>
+<form class="app-card" method="post" action="/enseignant/classes" style="margin-bottom: 1.75rem;">
+    <div class="app-form-row">
+        <div class="app-field" style="flex:2; min-width:12rem;">
+            <label class="app-label" for="name">Nom de la classe</label>
+            <input class="app-input" type="text" id="name" name="name" placeholder="ex : CE2 - Groupe A" maxlength="100" required>
+        </div>
+        <div class="app-field" style="width:6rem;">
+            <label class="app-label" for="grade_level">Niveau</label>
+            <input class="app-input" type="number" id="grade_level" name="grade_level" min="1" max="6" value="3" required>
+        </div>
+        <button type="submit" class="app-btn app-btn-primary">Créer</button>
+    </div>
+</form>
+
+<h2 class="app-section-title">Mes classes</h2>
+{% if overview.classes %}
+<div class="app-list">
+    {% for c in overview.classes %}
+    <div class="app-list-row" style="border-radius: 18px; padding: 1rem 1.25rem;">
+        <div class="app-list-row-icon" style="background: var(--pastel-{{ ['yellow','pink','sage','blue'][loop.index0 % 4] }});">{{ c.name[0]|upper }}</div>
+        <div class="app-list-row-body">
+            <div class="app-list-row-title">{{ c.name }}</div>
+            <div class="app-list-row-meta">
+                CE{{ c.grade_level }} · 🔑 {{ c.join_code }} · {{ c.student_count }} élève{{ 's' if c.student_count != 1 else '' }}
+                {% if c.at_risk_count > 0 %}· <span class="app-badge app-badge--risk">{{ c.at_risk_count }} à risque</span>{% endif %}
+            </div>
+        </div>
+        <a href="/enseignant/classe/{{ c.class_id }}" class="app-btn app-btn-ghost app-btn-sm">Ouvrir</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="app-empty">Aucune classe pour le moment — créez-en une ci-dessus.</p>
+{% endif %}
+{% endblock %}

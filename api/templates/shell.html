@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduAgent{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="app-body">
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <div class="app-sidebar-brand">
+            <span>{{ "🦊" if role == "student" else "📐" }}</span>
+            <span>EduAgent</span>
+        </div>
+
+        {% if role == "student" %}
+        <div class="app-sidebar-section-label">Général</div>
+        <nav class="app-sidebar-nav">
+            <a href="/eleve" class="app-sidebar-link {{ 'active' if active_nav == 'tutor' else '' }}">
+                <span class="app-sidebar-icon">✏️</span> Exercices
+            </a>
+            <a href="/eleve/taches" class="app-sidebar-link {{ 'active' if active_nav == 'tasks' else '' }}">
+                <span class="app-sidebar-icon">📋</span> Mes devoirs
+            </a>
+            <a href="/eleve/planning" class="app-sidebar-link {{ 'active' if active_nav == 'planner' else '' }}">
+                <span class="app-sidebar-icon">🗓️</span> Mon planning
+            </a>
+        </nav>
+        <div class="app-sidebar-section-label">Compte</div>
+        <nav class="app-sidebar-nav">
+            <a href="/eleve/profil" class="app-sidebar-link {{ 'active' if active_nav == 'profile' else '' }}">
+                <span class="app-sidebar-icon">👤</span> Mon profil
+            </a>
+        </nav>
+        {% else %}
+        <div class="app-sidebar-section-label">Général</div>
+        <nav class="app-sidebar-nav">
+            <a href="/enseignant" class="app-sidebar-link {{ 'active' if active_nav == 'classes' else '' }}">
+                <span class="app-sidebar-icon">🏠</span> Mes classes
+            </a>
+            <a href="/enseignant/eleves" class="app-sidebar-link {{ 'active' if active_nav == 'students' else '' }}">
+                <span class="app-sidebar-icon">👥</span> Tous mes élèves
+            </a>
+        </nav>
+        <div class="app-sidebar-section-label">Compte</div>
+        <nav class="app-sidebar-nav">
+            <a href="/enseignant/profil" class="app-sidebar-link {{ 'active' if active_nav == 'profile' else '' }}">
+                <span class="app-sidebar-icon">👤</span> Mon profil
+            </a>
+        </nav>
+        {% endif %}
+
+        <div class="app-sidebar-spacer"></div>
+        <div class="app-sidebar-footer">
+            <a href="{{ '/eleve/deconnexion' if role == 'student' else '/enseignant/deconnexion' }}" class="app-sidebar-link">
+                <span class="app-sidebar-icon">⏻</span> Se déconnecter
+            </a>
+        </div>
+    </aside>
+
+    <main class="app-main">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

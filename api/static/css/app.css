@@ -1,0 +1,600 @@
+/* ==========================================================================
+   Design system EduAgent v2 — inspiré de la référence "Intelly" fournie.
+   Sidebar sombre flottante + fond crème + cartes pastel arrondies.
+   Utilisé par TOUTES les pages (élève ET enseignant) : une seule identité
+   visuelle cohérente plutôt que deux thèmes divergents, conformément à la
+   direction visuelle explicitement fournie.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg-cream: #faf3e6;
+  --sidebar-ink: #17171c;
+  --sidebar-ink-soft: #8b8a91;
+  --ink: #1c1b1f;
+  --ink-soft: #6b6a70;
+  --card-white: #ffffff;
+  --line: #ece3d3;
+
+  --pastel-yellow: #f3e3a0;
+  --pastel-yellow-deep: #e8cf6f;
+  --pastel-pink: #f6d3de;
+  --pastel-pink-deep: #eeb2c5;
+  --pastel-sage: #c9d29e;
+  --pastel-sage-deep: #a9b978;
+  --pastel-blue: #c7dcea;
+  --pastel-blue-deep: #9dc0d8;
+
+  --success: #4c8c5b;
+  --danger: #c0503f;
+  --warning: #c48a2e;
+
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(28, 27, 31, 0.04), 0 12px 28px -16px rgba(28, 27, 31, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.app-body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg-cream);
+  font-family: "Inter", sans-serif;
+  color: var(--ink);
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100dvh;
+  align-items: stretch;
+  gap: 0;
+  padding: 1.25rem;
+}
+
+/* ---------- Sidebar ---------- */
+
+.app-sidebar {
+  flex: 0 0 15rem;
+  background: var(--sidebar-ink);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  position: sticky;
+  top: 1.25rem;
+  height: calc(100dvh - 2.5rem);
+}
+
+.app-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 0 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.app-sidebar-section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sidebar-ink-soft);
+  padding: 0 0.6rem;
+  margin: 1.1rem 0 0.5rem;
+}
+
+.app-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.app-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #cfced4;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+}
+
+.app-sidebar-link.active {
+  background: white;
+  color: var(--sidebar-ink);
+  font-weight: 600;
+}
+
+.app-sidebar-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-sidebar-spacer {
+  flex: 1;
+}
+
+.app-sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* ---------- Main column ---------- */
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.app-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card-white);
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1rem;
+  min-width: 14rem;
+  box-shadow: var(--shadow-card);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.app-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.app-icon-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--sidebar-ink);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+}
+
+.app-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--pastel-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 0;
+  border: 2px solid var(--card-white);
+  box-shadow: var(--shadow-card);
+}
+
+.app-avatar-lg {
+  width: 5.5rem;
+  height: 5.5rem;
+  font-size: 1.75rem;
+}
+
+/* ---------- Page heading ---------- */
+
+.app-page-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.9rem;
+  margin: 0 0 0.35rem;
+}
+
+.app-page-subtitle {
+  color: var(--ink-soft);
+  margin: 0 0 1.5rem;
+  max-width: 42rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Cards ---------- */
+
+.app-card {
+  background: var(--card-white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.app-card-pastel {
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+}
+
+.app-card-pastel--yellow {
+  background: var(--pastel-yellow);
+}
+.app-card-pastel--pink {
+  background: var(--pastel-pink);
+}
+.app-card-pastel--sage {
+  background: var(--pastel-sage);
+}
+.app-card-pastel--blue {
+  background: var(--pastel-blue);
+}
+
+.app-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.app-stat-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  opacity: 0.7;
+}
+
+.app-stat-value {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.85rem;
+  margin-top: 0.3rem;
+}
+
+.app-section-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+}
+
+/* ---------- Pill list rows ---------- */
+
+.app-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.app-list-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--card-white);
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 1rem 0.6rem 0.6rem;
+  box-shadow: var(--shadow-card);
+}
+
+.app-list-row-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--ink);
+}
+
+.app-list-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-list-row-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.app-list-row-meta {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: 0.1rem;
+}
+
+.app-list-row-time {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.7rem 1.4rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+  text-decoration: none;
+}
+
+.app-btn:hover {
+  transform: translateY(-1px);
+}
+
+.app-btn-primary {
+  background: var(--sidebar-ink);
+  color: white;
+}
+
+.app-btn-primary:hover {
+  background: #2a2a31;
+}
+
+.app-btn-ghost {
+  background: var(--card-white);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+.app-btn-danger-ghost {
+  background: transparent;
+  color: var(--danger);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.app-btn-sm {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.app-btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ---------- Forms ---------- */
+
+.app-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.app-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.app-input,
+.app-textarea,
+.app-select {
+  border: 1.5px solid var(--line);
+  background: var(--bg-cream);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.app-input:focus-visible,
+.app-textarea:focus-visible,
+.app-select:focus-visible {
+  outline: none;
+  border-color: var(--sidebar-ink);
+}
+
+.app-form-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+/* ---------- Badges / tags ---------- */
+
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.app-badge--risk {
+  background: rgba(192, 80, 63, 0.12);
+  color: var(--danger);
+}
+.app-badge--ok {
+  background: rgba(76, 140, 91, 0.12);
+  color: var(--success);
+}
+.app-badge--ai {
+  background: rgba(157, 192, 216, 0.35);
+  color: #2f5a72;
+}
+.app-badge--teacher {
+  background: var(--sidebar-ink);
+  color: white;
+}
+.app-badge--student {
+  background: var(--pastel-pink);
+  color: #7a3348;
+}
+
+/* ---------- Task / checklist items ---------- */
+
+.app-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--card-white);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.app-task-check {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.app-task-check.done {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+.app-task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-task-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.app-task-title.done {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.app-task-desc {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-top: 0.15rem;
+}
+
+/* ---------- Weekly planner grid ---------- */
+
+.app-planner-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.6rem;
+}
+
+.app-planner-day {
+  background: var(--card-white);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-card);
+  min-height: 8rem;
+}
+
+.app-planner-day-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.app-planner-block {
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.6rem;
+  font-size: 0.72rem;
+  margin-bottom: 0.4rem;
+  background: var(--pastel-blue);
+}
+
+.app-planner-block--ai {
+  background: var(--pastel-sage);
+}
+
+.app-planner-block-time {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+}
+
+.app-empty {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  padding: 0.75rem 0;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    flex-direction: column;
+    padding: 0.75rem;
+  }
+  .app-sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    align-items: center;
+  }
+  .app-sidebar-nav {
+    flex-direction: row;
+  }
+  .app-sidebar-section-label {
+    display: none;
+  }
+  .app-main {
+    padding-left: 0;
+    padding-top: 1rem;
+  }
+  .app-planner-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}EduAgent — L'aventure des maths, à ton rythme{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/landing-v2.css">{% endblock %}
+{% block content %}
+<div class="landing-v2">
+
+    <header class="lv2-header">
+
+        <!-- Logo -->
+        <a href="/" class="lv2-brand">
+            <span class="lv2-brand-icon">
+                <img src="/static/logo.png" alt="logo" style="width: 200px; height: 70px; "></span>
+            <span>EduAgent</span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="lv2-nav">
+            <a href="#comment-ca-marche">
+                <span class="nav-icon">✦</span>
+                Comment ça marche
+            </a>
+
+            <a href="#espaces">
+                <span class="nav-icon">⌂</span>
+                Espaces
+            </a>
+        </nav>
+
+        <!-- CTA -->
+        <a href="/eleve" class="lv2-header-cta">
+            Commencer
+            <span class="cta-arrow">→</span>
+        </a>
+
+    </header>
+
+
+    <section class="lv2-hero">
+        <h1 class="lv2-hero-title">L'aventure des maths,<br><em>à ton propre rythme</em></h1>
+        <p class="lv2-hero-sub">
+            EduAgent propose à chaque enfant des exercices adaptés à son niveau, des indices
+            quand il bloque, et un suivi complet pour l'enseignant — sans jamais avancer trop
+            vite ni trop lentement.
+        </p>
+        <div class="lv2-hero-ctas">
+            <a href="/eleve" class="lv2-btn lv2-btn-primary"> Espace élève</a>
+            <a href="/enseignant" class="lv2-btn lv2-btn-secondary"> Espace enseignant</a>
+        </div>
+    </section>
+
+    <div class="lv2-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,90 L0,90 Z" fill="#8cc68e"/></svg>
+    </div>
+
+    <section class="lv2-blue-section" id="comment-ca-marche">
+        <div class="lv2-section-inner">
+            <h2 class="lv2-section-title">Une aventure mathématique où l'on progresse sans même s'en rendre compte</h2>
+            <p class="lv2-section-sub">Chaque exercice s'adapte à ce que l'enfant sait déjà — ni trop facile, ni trop dur.</p>
+
+            <div class="lv2-cards">
+                <div class="lv2-card">
+                    <div class="lv2-card-icon lv2-card-icon--yellow">🎯</div>
+                    <div class="lv2-card-title">Apprentissage par la pratique</div>
+                    <div class="lv2-card-text">Des exercices générés à la volée, toujours vérifiés, jamais inventés au hasard.</div>
+                </div>
+                <div class="lv2-card">
+                    <div class="lv2-card-icon lv2-card-icon--pink">🦊</div>
+                    <div class="lv2-card-title">Une ambiance chaleureuse</div>
+                    <div class="lv2-card-text">Un tuteur toujours encourageant, jamais de jugement, juste des indices quand il faut.</div>
+                </div>
+                <div class="lv2-card">
+                    <div class="lv2-card-icon lv2-card-icon--sage">📈</div>
+                    <div class="lv2-card-title">Un suivi vraiment personnalisé</div>
+                    <div class="lv2-card-text">Chaque progrès est mesuré, jamais deviné — l'enseignant voit une vue claire et honnête.</div>
+                </div>
+                <div class="lv2-card">
+                    <div class="lv2-card-icon lv2-card-icon--blue">🗓️</div>
+                    <div class="lv2-card-title">Un rythme flexible</div>
+                    <div class="lv2-card-text">Pas d'horaire rigide : l'enfant avance à son rythme, pas celui d'un programme figé.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lv2-portals" id="espaces">
+        <h2 class="lv2-section-title" style="margin-bottom:2rem;">Choisis ton espace</h2>
+        <div class="lv2-portal-grid">
+            <a href="/eleve" class="lv2-portal-card lv2-portal-card--student">
+                <div>
+                    <div class="lv2-portal-eyebrow">Pour les élèves</div>
+                    <div class="lv2-portal-title">Prêt·e à faire des maths ?</div>
+                    <p class="lv2-portal-text">Des exercices rien que pour toi, des indices quand tu bloques, et un copain renard pour t'encourager.</p>
+                </div>
+                <span class="lv2-portal-cta">Se connecter / S'inscrire →</span>
+            </a>
+            <a href="/enseignant" class="lv2-portal-card lv2-portal-card--teacher">
+                <div>
+                    <div class="lv2-portal-eyebrow">Espace enseignant</div>
+                    <div class="lv2-portal-title">La progression de vos classes, en clair.</div>
+                    <p class="lv2-portal-text">Toutes vos classes, tous vos élèves, alertes de décrochage et recommandations tracées.</p>
+                </div>
+                <span class="lv2-portal-cta">Se connecter / S'inscrire →</span>
+            </a>
+        </div>
+    </section>
+
+    <footer class="lv2-footer">EduAgent — tutorat de mathématiques adaptatif et explicable.</footer>
+</div>
+{% endblock %}

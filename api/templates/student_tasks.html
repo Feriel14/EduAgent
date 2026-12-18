@@ -1,0 +1,48 @@
+{% extends "shell.html" %}
+{% block title %}Mes devoirs — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher...</div>
+    <div class="app-topbar-actions">
+        <a href="/eleve/profil" title="Mon profil">
+            {% if student and student.avatar_path %}<img src="{{ student.avatar_path }}" class="app-avatar" alt="">{% else %}<span class="app-avatar">{{ display_alias[0]|upper }}</span>{% endif %}
+        </a>
+    </div>
+</div>
+
+<h1 class="app-page-title">Mes devoirs 📋</h1>
+<p class="app-page-subtitle">Ce que ton enseignant·e t&rsquo;a demandé, les suggestions de l&rsquo;IA, et ce que tu ajoutes toi-même.</p>
+
+<form method="post" action="/eleve/taches" class="app-card" style="margin-bottom: 1.5rem;">
+    <div class="app-form-row">
+        <div class="app-field" style="flex:1; min-width:14rem;">
+            <label class="app-label" for="title">Ajouter un devoir</label>
+            <input class="app-input" type="text" id="title" name="title" maxlength="200" required placeholder="ex : Réviser les tables de multiplication">
+        </div>
+        <button type="submit" class="app-btn app-btn-primary">Ajouter</button>
+    </div>
+</form>
+
+{% if tasks %}
+<div class="app-list">
+    {% for t in tasks %}
+    <div class="app-task">
+        <form method="post" action="/eleve/taches/{{ t.task_id }}/terminer">
+            <button type="submit" class="app-task-check {{ 'done' if t.is_completed else '' }}">{% if t.is_completed %}✓{% endif %}</button>
+        </form>
+        <div class="app-task-body">
+            <div class="app-task-title {{ 'done' if t.is_completed else '' }}">{{ t.title }}</div>
+            {% if t.description %}<div class="app-task-desc">{{ t.description }}</div>{% endif %}
+            <div style="margin-top:0.35rem; display:flex; gap:0.4rem; align-items:center;">
+                {% if t.source == "ai" %}<span class="app-badge app-badge--ai">✨ Suggéré par l'IA</span>{% endif %}
+                {% if t.source == "teacher" %}<span class="app-badge app-badge--teacher">De ton enseignant·e</span>{% endif %}
+                {% if t.topic %}<span class="app-stat-label">{{ topic_label(t.topic) }}</span>{% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="app-empty">Aucun devoir pour le moment — bravo, tu es à jour !</p>
+{% endif %}
+{% endblock %}

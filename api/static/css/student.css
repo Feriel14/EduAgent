@@ -1,0 +1,352 @@
+/* Espace Élève — cartes et widgets internes, imbriqués dans le shell
+   commun (api/templates/shell.html + api/static/css/app.css). */
+
+.mastery-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.mastery-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mastery-ring-label {
+  max-width: 8rem;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #6b5d4f;
+}
+
+.mastery-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.tutor-bubble-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.fox-avatar {
+  flex-shrink: 0;
+  height: 3.5rem;
+  width: 3.5rem;
+  border-radius: 999px;
+  padding: 0.4rem;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.fox-avatar--encourageant {
+  background: #ffc94d;
+}
+
+.fox-avatar--neutre {
+  background: #2a9d8f;
+}
+
+.fox-avatar--felicitations {
+  background: #ff6b5b;
+}
+
+.tutor-bubble {
+  position: relative;
+  margin-top: 0.25rem;
+  max-width: 28rem;
+  border-radius: 1rem;
+  border-top-left-radius: 0.25rem;
+  background: white;
+  padding: 0.85rem 1.25rem;
+  font-weight: 700;
+  box-shadow: 0 2px 0 #eadfc4, 0 10px 24px -12px rgba(43, 33, 24, 0.25);
+}
+
+.exercise-card {
+  position: relative;
+  max-width: 40rem;
+  border-radius: 1.5rem;
+  border: 2px solid #eadfc4;
+  background: white;
+  padding: 2rem;
+  box-shadow: 0 2px 0 #eadfc4, 0 10px 24px -12px rgba(43, 33, 24, 0.25);
+}
+
+.exercise-card::before {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  top: 0;
+  transform: translateY(-50%);
+  height: 1.5rem;
+  width: 2.5rem;
+  border-radius: 999px;
+  background: rgba(155, 138, 196, 0.7);
+}
+
+.exercise-kicker {
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1f7a6f;
+}
+
+.exercise-statement {
+  margin-top: 0.75rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1.3;
+}
+
+.hint-box {
+  margin-top: 1.25rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 201, 77, 0.3);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.answer-form {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 560px) {
+  .answer-form {
+    flex-direction: row;
+  }
+}
+
+.answer-input {
+  flex: 1;
+  border-radius: 0.75rem;
+  border: 2px solid #eadfc4;
+  background: #fff8ea;
+  padding: 0.85rem 1.25rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.5rem;
+  color: #2b2118;
+}
+
+.answer-input::placeholder {
+  color: rgba(107, 93, 79, 0.5);
+}
+
+.answer-input:focus-visible {
+  border-color: #2a9d8f;
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1.35rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn-hint {
+  background: #ffc94d;
+  color: #2b2118;
+}
+
+.btn-submit {
+  background: #2a9d8f;
+  color: white;
+  box-shadow: 0 2px 0 #eadfc4, 0 10px 24px -12px rgba(43, 33, 24, 0.25);
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: #1f7a6f;
+}
+
+.btn-primary-wide {
+  width: 100%;
+  background: #ff6b5b;
+  color: white;
+  padding: 1rem;
+  font-size: 1.15rem;
+  box-shadow: 0 2px 0 #eadfc4, 0 10px 24px -12px rgba(43, 33, 24, 0.25);
+}
+
+.btn-primary-wide:hover:not(:disabled) {
+  background: #e5503f;
+}
+
+.feedback-panel {
+  margin-top: 1.5rem;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.feedback-panel--correct {
+  background: rgba(42, 157, 143, 0.15);
+  border: 2px solid rgba(42, 157, 143, 0.4);
+}
+
+.feedback-panel--incorrect {
+  background: rgba(255, 107, 91, 0.12);
+  border: 2px solid rgba(255, 107, 91, 0.35);
+}
+
+.feedback-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.feedback-detail {
+  margin-top: 0.5rem;
+  font-weight: 700;
+  color: #6b5d4f;
+}
+
+.status-line {
+  text-align: center;
+  font-weight: 700;
+  color: #6b5d4f;
+  padding: 2rem 0;
+}
+
+.error-line {
+  text-align: center;
+  font-weight: 700;
+  color: #e5503f;
+  padding: 1rem 0;
+}
+
+/* --- Formulaires d'authentification --- */
+
+.auth-page {
+  min-height: 100dvh;
+  background: #fff8ea;
+  background-image: repeating-linear-gradient(transparent, transparent 39px, #eadfc4 40px);
+  font-family: "Inter", sans-serif;
+  color: #2b2118;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 26rem;
+  background: white;
+  border: 2px solid #eadfc4;
+  border-radius: 1.5rem;
+  padding: 2.25rem;
+  box-shadow: 0 2px 0 #eadfc4, 0 10px 24px -12px rgba(43, 33, 24, 0.25);
+}
+
+.auth-brand {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: #1f7a6f;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.auth-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 1.75rem;
+  margin: 0 0 0.4rem;
+}
+
+.auth-subtitle {
+  color: #6b5d4f;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.auth-label {
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #6b5d4f;
+}
+
+.auth-input {
+  border: 2px solid #eadfc4;
+  background: #fff8ea;
+  border-radius: 0.65rem;
+  padding: 0.7rem 1rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  color: #2b2118;
+}
+
+.auth-input:focus-visible {
+  border-color: #2a9d8f;
+}
+
+.auth-hint {
+  font-size: 0.78rem;
+  color: #6b5d4f;
+  font-weight: 600;
+}
+
+.auth-error {
+  background: rgba(255, 107, 91, 0.12);
+  border: 2px solid rgba(255, 107, 91, 0.35);
+  border-radius: 0.65rem;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: #a8392c;
+  margin-bottom: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.auth-footer {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #6b5d4f;
+}
+
+.auth-footer a {
+  color: #1f7a6f;
+  text-decoration: underline;
+}

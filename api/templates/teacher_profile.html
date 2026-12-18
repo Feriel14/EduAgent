@@ -1,0 +1,47 @@
+{% extends "shell.html" %}
+{% block title %}Mon profil — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher...</div>
+</div>
+
+<h1 class="app-page-title">Mon profil</h1>
+<p class="app-page-subtitle">Vos informations enseignant.</p>
+
+{% if error %}<div class="app-card-pastel app-card-pastel--pink" style="margin-bottom:1.25rem;">{{ error }}</div>{% endif %}
+
+<div class="app-form-row" style="align-items: flex-start;">
+    <div class="app-card" style="flex: 0 0 16rem; text-align:center;">
+        {% if teacher.avatar_path %}
+        <img src="{{ teacher.avatar_path }}" class="app-avatar app-avatar-lg" style="margin: 0 auto 1rem;" alt="">
+        {% else %}
+        <span class="app-avatar app-avatar-lg" style="margin: 0 auto 1rem; display:flex;">{{ teacher.display_name[0]|upper }}</span>
+        {% endif %}
+        <form method="post" action="/enseignant/profil/photo" enctype="multipart/form-data">
+            <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required style="margin-bottom: 0.75rem; font-size: 0.8rem;">
+            <br>
+            <button type="submit" class="app-btn app-btn-ghost app-btn-sm">Changer la photo</button>
+        </form>
+    </div>
+
+    <form method="post" action="/enseignant/profil" class="app-card" style="flex: 1; min-width: 18rem;">
+        <div class="app-field">
+            <label class="app-label" for="display_name">Nom affiché</label>
+            <input class="app-input" type="text" id="display_name" name="display_name" maxlength="100" required value="{{ teacher.display_name }}">
+        </div>
+        <div class="app-field">
+            <label class="app-label">Email</label>
+            <input class="app-input" type="email" value="{{ teacher.email }}" disabled style="opacity:0.6;">
+        </div>
+        <div class="app-field">
+            <label class="app-label" for="school_name">École</label>
+            <input class="app-input" type="text" id="school_name" name="school_name" maxlength="150" value="{{ teacher.school_name or '' }}">
+        </div>
+        <div class="app-field">
+            <label class="app-label" for="bio">À propos</label>
+            <textarea class="app-textarea" id="bio" name="bio" rows="3" maxlength="300">{{ teacher.bio or '' }}</textarea>
+        </div>
+        <button type="submit" class="app-btn app-btn-primary">Enregistrer</button>
+    </form>
+</div>
+{% endblock %}

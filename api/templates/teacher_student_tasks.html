@@ -1,0 +1,64 @@
+{% extends "shell.html" %}
+{% block title %}Devoirs de {{ student.display_alias }} — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher...</div>
+    <div class="app-topbar-actions">
+        <a href="/enseignant/eleve/{{ student.student_id }}" class="app-btn app-btn-ghost app-btn-sm">&larr; Profil élève</a>
+        <a href="/enseignant/profil" title="Mon profil">
+            {% if teacher.avatar_path %}<img src="{{ teacher.avatar_path }}" class="app-avatar" alt="">{% else %}<span class="app-avatar">{{ teacher.display_name[0]|upper }}</span>{% endif %}
+        </a>
+    </div>
+</div>
+
+<h1 class="app-page-title">Devoirs de {{ student.display_alias }}</h1>
+<p class="app-page-subtitle">Ajoutez un devoir manuellement, ou laissez l&rsquo;IA suggérer des exercices ciblés sur les points faibles réels de l&rsquo;élève.</p>
+
+<div class="app-form-row" style="margin-bottom: 1.5rem;">
+    <form method="post" action="/enseignant/eleve/{{ student.student_id }}/taches" class="app-card" style="flex:1; min-width: 18rem;">
+        <div class="app-field">
+            <label class="app-label" for="title">Titre du devoir</label>
+            <input class="app-input" type="text" id="title" name="title" maxlength="200" required placeholder="ex : Réviser les tables de 7 et 8">
+        </div>
+        <div class="app-field">
+            <label class="app-label" for="description">Description (optionnelle)</label>
+            <textarea class="app-textarea" id="description" name="description" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="app-btn app-btn-primary">Ajouter le devoir</button>
+    </form>
+
+    <form method="post" action="/enseignant/eleve/{{ student.student_id }}/taches/ia" class="app-card-pastel app-card-pastel--sage" style="flex:1; min-width: 16rem; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+            <div class="app-section-title" style="margin-bottom:0.4rem;">✨ Suggestions IA</div>
+            <p style="font-size:0.85rem; margin:0 0 1rem;">Génère jusqu&rsquo;à 3 devoirs basés sur les points faibles réels de l&rsquo;élève (calculés par le suivi de maîtrise, jamais devinés).</p>
+        </div>
+        <button type="submit" class="app-btn app-btn-primary">Générer des suggestions</button>
+    </form>
+</div>
+
+<h2 class="app-section-title">Liste des devoirs</h2>
+{% if tasks %}
+<div class="app-list">
+    {% for t in tasks %}
+    <div class="app-task">
+        <span class="app-task-check {{ 'done' if t.is_completed else '' }}">{% if t.is_completed %}✓{% endif %}</span>
+        <div class="app-task-body">
+            <div class="app-task-title {{ 'done' if t.is_completed else '' }}">{{ t.title }}</div>
+            {% if t.description %}<div class="app-task-desc">{{ t.description }}</div>{% endif %}
+            <div style="margin-top:0.35rem; display:flex; gap:0.4rem; align-items:center;">
+                {% if t.source == "ai" %}<span class="app-badge app-badge--ai">✨ IA</span>{% endif %}
+                {% if t.source == "teacher" %}<span class="app-badge app-badge--teacher">Enseignant</span>{% endif %}
+                {% if t.source == "student" %}<span class="app-badge app-badge--student">Élève</span>{% endif %}
+                {% if t.topic %}<span class="app-stat-label">{{ topic_label(t.topic) }}</span>{% endif %}
+            </div>
+        </div>
+        <form method="post" action="/enseignant/taches/{{ t.task_id }}/supprimer">
+            <button type="submit" class="app-btn-danger-ghost">Supprimer</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="app-empty">Aucun devoir pour le moment.</p>
+{% endif %}
+{% endblock %}

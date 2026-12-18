@@ -1,0 +1,39 @@
+{% extends "shell.html" %}
+{% block title %}Tous mes élèves — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher un élève...</div>
+    <div class="app-topbar-actions">
+        <a href="/enseignant/profil" title="Mon profil">
+            {% if teacher.avatar_path %}<img src="{{ teacher.avatar_path }}" class="app-avatar" alt="">{% else %}<span class="app-avatar">{{ teacher.display_name[0]|upper }}</span>{% endif %}
+        </a>
+    </div>
+</div>
+
+<h1 class="app-page-title">Tous mes élèves</h1>
+<p class="app-page-subtitle">Vue transversale de {{ overview.classes|length }} classe{{ 's' if overview.classes|length != 1 else '' }}.</p>
+
+{% if overview.all_students %}
+<div class="app-list">
+    {% for s in overview.all_students %}
+    <div class="app-list-row">
+        <div class="app-list-row-icon" style="background: {{ 'var(--pastel-pink)' if s.is_at_risk else 'var(--pastel-sage)' }};">
+            {{ s.display_alias[0]|upper }}
+        </div>
+        <div class="app-list-row-body">
+            <a href="/enseignant/eleve/{{ s.student_id }}" class="app-list-row-title" style="text-decoration:none; color:inherit;">{{ s.display_alias }}</a>
+            <div class="app-list-row-meta">
+                {{ s.class_name }}
+                {% if s.weakest_topic %}· Point faible : {{ topic_label(s.weakest_topic) }}{% endif %}
+            </div>
+        </div>
+        <span class="app-badge {{ 'app-badge--risk' if s.is_at_risk else 'app-badge--ok' }}">
+            {{ "%.2f"|format(s.overall_mastery) }}
+        </span>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="app-empty">Aucun élève inscrit dans vos classes pour le moment.</p>
+{% endif %}
+{% endblock %}

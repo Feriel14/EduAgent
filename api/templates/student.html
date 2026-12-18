@@ -1,0 +1,30 @@
+{% extends "shell.html" %}
+{% block title %}Exercices — EduAgent{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/student.css">{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher un exercice...</div>
+    <div class="app-topbar-actions">
+        <a href="/eleve/planning" class="app-icon-btn" title="Mon planning">🗓️</a>
+        <a href="/eleve/profil" title="Mon profil">
+            {% if student and student.avatar_path %}<img src="{{ student.avatar_path }}" class="app-avatar" alt="">{% else %}<span class="app-avatar">{{ display_alias[0]|upper }}</span>{% endif %}
+        </a>
+    </div>
+</div>
+
+<h1 class="app-page-title">Salut, {{ display_alias }} 👋</h1>
+<p class="app-page-subtitle">Prêt·e pour ton prochain exercice ? Ton copain renard t&rsquo;attend.</p>
+
+<div id="mastery-row" class="mastery-row"></div>
+<div id="tutor-bubble-slot"></div>
+<div id="main-slot">
+    <p class="status-line">Chargement de ton premier exercice...</p>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    window.EDUAGENT_API_BASE = "{{ api_base }}";
+    window.EDUAGENT_TOPIC_LABELS = {{ topic_labels_json | safe }};
+</script>
+<script src="/static/js/student.js" defer></script>
+{% endblock %}

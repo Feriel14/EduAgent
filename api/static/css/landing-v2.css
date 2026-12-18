@@ -1,0 +1,1027 @@
+
+/* =========================================================
+   EDUAGENT — LANDING PAGE V2
+   Style: playful / educational / adventure book
+========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+.landing-v2 {
+  margin: 0;
+  min-height: 100vh;
+
+  background: #f3ecd9;
+
+  font-family: "Inter", sans-serif;
+  color: #1f2b22;
+
+  overflow-x: hidden;
+}
+
+.landing-v2 * {
+  box-sizing: border-box;
+}
+
+.landing-v2 a {
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   HEADER / NAVBAR
+========================================================= */
+
+.lv2-header {
+  position: relative;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 94%;
+  max-width: 1500px;
+
+  margin: 1rem auto 0;
+
+  padding: 0.75rem 1.5rem;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(20, 53, 31, 0.06);
+
+  border-radius: 30px;
+
+  box-shadow:
+    0 10px 30px rgba(20, 53, 31, 0.08),
+    0 2px 8px rgba(20, 53, 31, 0.05);
+}.lv2-header {
+  position: relative;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 94%;
+  max-width: 1500px;
+
+  margin: 1rem auto 0;
+
+  padding: 0.75rem 1.5rem;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(20, 53, 31, 0.06);
+
+  border-radius: 30px;
+
+  box-shadow:
+    0 10px 30px rgba(20, 53, 31, 0.08),
+    0 2px 8px rgba(20, 53, 31, 0.05);
+}
+
+/* =========================================================
+   BRAND / LOGO
+========================================================= */
+
+.lv2-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  text-decoration: none;
+
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+
+  color: #14351f;
+
+  transition: transform 0.2s ease;
+}
+
+.lv2-brand:hover {
+  transform: translateY(-1px);
+}
+
+
+.lv2-brand-icon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    
+    /* Debug temporaire (à retirer après) */
+    border: 2px solid red;
+    background-color: #eee;
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.lv2-nav {
+  display: none;
+
+  align-items: center;
+  gap: 0.35rem;
+
+  margin-left: auto;
+  margin-right: 1rem;
+}
+
+@media (min-width: 800px) {
+
+  .lv2-nav {
+    display: flex;
+  }
+
+}
+
+.lv2-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  padding: 0.65rem 0.9rem;
+
+  border-radius: 999px;
+
+  text-decoration: none;
+
+  font-family: "Inter", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+
+  color: #4c5a4f;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.lv2-nav a:hover {
+  background: #f3ecd9;
+
+  color: #14351f;
+
+  transform: translateY(-1px);
+}
+
+
+/* Navigation icons */
+
+.nav-icon {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 1.45rem;
+  height: 1.45rem;
+
+  border-radius: 50%;
+
+  background: #e8f2e5;
+
+  color: #5d9562;
+
+  font-size: 0.75rem;
+}
+
+
+/* =========================================================
+   HEADER CTA
+========================================================= */
+
+.lv2-header-cta {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.45rem;
+
+  padding: 0.7rem 1.2rem;
+
+  border-radius: 999px;
+
+  background: #e8763a;
+
+  color: white;
+
+  text-decoration: none;
+
+  font-family: "Baloo 2", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  box-shadow:
+    0 7px 18px rgba(232, 118, 58, 0.25);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.lv2-header-cta:hover {
+  background: #d9682d;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 22px rgba(232, 118, 58, 0.32);
+}
+
+.cta-arrow {
+  font-size: 1.1rem;
+
+  transition: transform 0.2s ease;
+}
+
+.lv2-header-cta:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.lv2-hero {
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+
+  padding: 4rem 2rem 5rem;
+
+  text-align: center;
+
+  position: relative;
+
+  z-index: 1;
+
+  overflow: visible;
+
+  background-image: url("a.jpg");
+
+  background-size: 100% auto;
+
+  background-position: center bottom;
+
+  background-repeat: no-repeat;
+}
+
+
+/* Hero title */
+
+.lv2-hero-title {
+  font-family: "Baloo 2", sans-serif;
+
+  font-weight: 700;
+
+  font-size: clamp(
+    1.8rem,
+    4.2vw,
+    2.9rem
+  );
+
+  line-height: 1.18;
+
+  color: #14351f;
+
+  margin: 0 0 1rem;
+}
+
+.lv2-hero-title em {
+  font-style: normal;
+
+  color: #e8763a;
+}
+
+
+/* Hero description */
+
+.lv2-hero-sub {
+  max-width: 34rem;
+
+  margin: 0 auto 1.75rem;
+
+  color: #4c5a4f;
+
+  font-size: 1rem;
+
+  line-height: 1.6;
+}
+
+
+/* Hero buttons */
+
+.lv2-hero-ctas {
+  display: flex;
+
+  gap: 0.85rem;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 0;
+}
+
+
+/* Generic button */
+
+.lv2-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.5rem;
+
+  font-family: "Baloo 2", sans-serif;
+
+  font-weight: 600;
+
+  font-size: 1rem;
+
+  padding: 0.85rem 1.75rem;
+
+  border-radius: 999px;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.lv2-btn:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Primary button */
+
+.lv2-btn-primary {
+  background: #e8763a;
+
+  color: white;
+
+  box-shadow:
+    0 10px 24px -10px
+    rgba(232, 118, 58, 0.65);
+}
+
+.lv2-btn-primary:hover {
+  box-shadow:
+    0 14px 28px -10px
+    rgba(232, 118, 58, 0.7);
+}
+
+
+/* Secondary button */
+
+.lv2-btn-secondary {
+  background: white;
+
+  color: #14351f;
+
+  box-shadow:
+    0 6px 18px -10px
+    rgba(20, 53, 31, 0.35);
+}
+
+
+/* =========================================================
+   OPTIONAL ILLUSTRATION SCENE
+========================================================= */
+
+.lv2-scene {
+  position: relative;
+
+  max-width: 46rem;
+
+  margin: 0 auto;
+
+  aspect-ratio: 16 / 9;
+}
+
+.lv2-scene svg {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+}
+
+.lv2-float {
+  animation:
+    lv2-bob 3.6s ease-in-out infinite;
+}
+
+@keyframes lv2-bob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+}
+
+
+/* =========================================================
+   WAVE DIVIDER
+========================================================= */
+
+.lv2-wave {
+  display: block;
+
+  width: 100%;
+
+  line-height: 0;
+
+  margin-top: -3.5rem;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.lv2-wave svg {
+  width: 100%;
+
+  height: auto;
+
+  display: block;
+}
+
+
+/* =========================================================
+   GREEN SECTION
+========================================================= */
+
+.lv2-blue-section {
+  position: relative;
+
+  z-index: 2;
+
+  background: #8cc68e;
+
+  padding: 3.5rem 1.5rem 4rem;
+}
+
+.lv2-section-inner {
+  max-width: 68rem;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   SECTION TITLES
+========================================================= */
+
+.lv2-section-title {
+  font-family: "Baloo 2", sans-serif;
+
+  font-weight: 700;
+
+  font-size: clamp(
+    1.4rem,
+    3vw,
+    2rem
+  );
+
+  text-align: center;
+
+  color: #14351f;
+
+  max-width: 40rem;
+
+  margin: 0 auto 0.75rem;
+
+  line-height: 1.3;
+}
+
+.lv2-section-sub {
+  text-align: center;
+
+  color: #305066;
+
+  max-width: 34rem;
+
+  margin: 0 auto 2.5rem;
+
+  font-size: 0.95rem;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   FEATURE CARDS
+========================================================= */
+
+.lv2-cards {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(13rem, 1fr)
+    );
+
+  gap: 1.25rem;
+}
+
+
+/* Card */
+
+.lv2-card {
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 1.5rem 1.35rem;
+
+  box-shadow:
+    0 14px 30px -18px
+    rgba(20, 53, 31, 0.35);
+
+  transform:
+    rotate(var(--tilt, 0deg));
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.lv2-card:hover {
+  transform:
+    rotate(0deg)
+    translateY(-5px);
+
+  box-shadow:
+    0 18px 35px -15px
+    rgba(20, 53, 31, 0.4);
+}
+
+
+/* Card rotation */
+
+.lv2-card:nth-child(2n) {
+  --tilt: -1deg;
+}
+
+.lv2-card:nth-child(2n + 1) {
+  --tilt: 1deg;
+}
+
+
+/* =========================================================
+   CARD ICONS
+========================================================= */
+
+.lv2-card-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 1.25rem;
+
+  margin-bottom: 0.85rem;
+}
+
+.lv2-card-icon--yellow {
+  background: #f6e3a0;
+}
+
+.lv2-card-icon--pink {
+  background: #f6d3de;
+}
+
+.lv2-card-icon--sage {
+  background: #c9d29e;
+}
+
+.lv2-card-icon--blue {
+  background: #bfe0ee;
+}
+
+
+/* =========================================================
+   CARD TEXT
+========================================================= */
+
+.lv2-card-title {
+  font-family: "Baloo 2", sans-serif;
+
+  font-weight: 700;
+
+  font-size: 1rem;
+
+  margin: 0 0 0.4rem;
+
+  color: #14351f;
+}
+
+.lv2-card-text {
+  font-size: 0.85rem;
+
+  color: #56645a;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   PORTALS SECTION
+========================================================= */
+
+.lv2-portals {
+  max-width: 68rem;
+
+  margin: 0 auto;
+
+  padding: 4rem 1.5rem;
+}
+
+.lv2-portal-grid {
+  display: grid;
+
+  grid-template-columns: 1fr;
+
+  gap: 1.5rem;
+}
+
+
+/* Desktop */
+
+@media (min-width: 720px) {
+
+  .lv2-portal-grid {
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+}
+
+
+/* =========================================================
+   PORTAL CARDS
+========================================================= */
+
+.lv2-portal-card {
+  border-radius: 26px;
+
+  padding: 2rem;
+
+  text-decoration: none;
+
+  color: inherit;
+
+  position: relative;
+
+  overflow: hidden;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  min-height: 15rem;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.lv2-portal-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 18px 35px
+    rgba(20, 53, 31, 0.12);
+}
+
+
+/* Student */
+
+.lv2-portal-card--student {
+  background: #fdeecb;
+}
+
+
+/* Teacher */
+
+.lv2-portal-card--teacher {
+  background: #14351f;
+
+  color: white;
+}
+
+
+/* =========================================================
+   PORTAL TEXT
+========================================================= */
+
+.lv2-portal-eyebrow {
+  font-family: "Baloo 2", sans-serif;
+
+  font-weight: 600;
+
+  font-size: 0.8rem;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.06em;
+
+  opacity: 0.75;
+}
+
+.lv2-portal-title {
+  font-family: "Baloo 2", sans-serif;
+
+  font-weight: 700;
+
+  font-size: 1.7rem;
+
+  margin: 0.5rem 0 0.6rem;
+
+  line-height: 1.2;
+}
+
+.lv2-portal-text {
+  font-size: 0.9rem;
+
+  opacity: 0.85;
+
+  max-width: 22rem;
+
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   PORTAL CTA
+========================================================= */
+
+.lv2-portal-cta {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 0.4rem;
+
+  font-family: "Baloo 2", sans-serif;
+
+  font-weight: 600;
+
+  font-size: 0.9rem;
+
+  margin-top: 1.5rem;
+
+  align-self: flex-start;
+
+  padding: 0.65rem 1.4rem;
+
+  border-radius: 999px;
+
+  transition:
+    transform 0.2s ease;
+}
+
+.lv2-portal-card:hover
+.lv2-portal-cta {
+  transform: translateX(3px);
+}
+
+
+/* Student CTA */
+
+.lv2-portal-card--student
+.lv2-portal-cta {
+  background: #e8763a;
+
+  color: white;
+}
+
+
+/* Teacher CTA */
+
+.lv2-portal-card--teacher
+.lv2-portal-cta {
+  background: white;
+
+  color: #14351f;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.lv2-footer {
+  text-align: center;
+
+  padding: 0 1.5rem 3rem;
+
+  color: #56645a;
+
+  font-size: 0.85rem;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 799px) {
+
+  .lv2-header {
+    width: calc(100% - 1.5rem);
+
+    margin-top: 0.75rem;
+
+    padding:
+      0.55rem
+      0.55rem
+      0.55rem
+      0.8rem;
+  }
+
+
+  .lv2-brand {
+    font-size: 1.15rem;
+  }
+
+
+  .lv2-brand-icon {
+    width: 2rem;
+    height: 2rem;
+
+    font-size: 1.15rem;
+  }
+
+
+  .lv2-header-cta {
+    padding:
+      0.6rem
+      0.95rem;
+
+    font-size: 0.85rem;
+  }
+
+
+  .lv2-hero {
+    padding:
+      3rem
+      1.25rem
+      4.5rem;
+
+    background-size: cover;
+
+    background-position:
+      center bottom;
+  }
+
+
+  .lv2-hero-title {
+    font-size:
+      clamp(
+        1.8rem,
+        8vw,
+        2.5rem
+      );
+  }
+
+
+  .lv2-hero-sub {
+    font-size: 0.92rem;
+  }
+
+
+  .lv2-blue-section {
+    padding:
+      3rem
+      1rem
+      3.5rem;
+  }
+
+
+  .lv2-cards {
+    grid-template-columns: 1fr;
+  }
+
+
+  .lv2-card {
+    transform: none;
+  }
+
+
+  .lv2-card:hover {
+    transform:
+      translateY(-4px);
+  }
+
+
+  .lv2-portals {
+    padding:
+      3rem
+      1rem;
+  }
+
+
+  .lv2-portal-card {
+    min-height: 14rem;
+
+    padding: 1.6rem;
+  }
+
+
+  .lv2-portal-title {
+    font-size: 1.5rem;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+========================================================= */
+
+@media (max-width: 420px) {
+
+  .lv2-header {
+    width: calc(100% - 1rem);
+  }
+
+
+  .lv2-brand {
+    font-size: 1.05rem;
+  }
+
+
+  .lv2-brand-icon {
+    width: 1.85rem;
+    height: 1.85rem;
+
+    font-size: 1rem;
+  }
+
+
+  .lv2-header-cta {
+    padding:
+      0.55rem
+      0.8rem;
+
+    font-size: 0.8rem;
+  }
+
+
+  .lv2-header-cta .cta-arrow {
+    display: none;
+  }
+
+
+  .lv2-hero {
+    padding-top: 2.5rem;
+  }
+
+
+  .lv2-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+}
+

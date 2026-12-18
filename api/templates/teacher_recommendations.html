@@ -1,0 +1,50 @@
+{% extends "shell.html" %}
+{% block title %}Recommandations — EduAgent{% endblock %}
+{% block content %}
+<div class="app-topbar">
+    <div class="app-search">🔍 Rechercher...</div>
+    <div class="app-topbar-actions">
+        <a href="/enseignant/classe/{{ recommendations.class_id }}" class="app-btn app-btn-ghost app-btn-sm">&larr; Tableau de bord</a>
+        <a href="/enseignant/profil" title="Mon profil">
+            {% if teacher.avatar_path %}<img src="{{ teacher.avatar_path }}" class="app-avatar" alt="">{% else %}<span class="app-avatar">{{ teacher.display_name[0]|upper }}</span>{% endif %}
+        </a>
+    </div>
+</div>
+
+<h1 class="app-page-title">Recommandations</h1>
+<p class="app-page-subtitle">
+    Dérivées exclusivement des données agrégées du tableau de bord — jamais d&rsquo;hallucination pédagogique.
+</p>
+
+<h2 class="app-section-title">Interventions de groupe ({{ recommendations.group_interventions|length }})</h2>
+<div class="app-list" style="margin-bottom: 2rem;">
+    {% for r in recommendations.group_interventions %}
+    <div class="app-card-pastel app-card-pastel--blue">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+            <strong>{{ topic_label(r.topic) }} · {{ r.student_ids|length }} élèves</strong>
+            <span class="app-badge {{ 'app-badge--risk' if r.priority == 'high' else 'app-badge--ai' }}">{{ r.priority }}</span>
+        </div>
+        <p style="margin:0.5rem 0 0; font-size:0.88rem;">{{ r.rationale }}</p>
+        <p style="margin:0.4rem 0 0; font-size:0.85rem; font-weight:600;">→ {{ r.suggested_action }}</p>
+    </div>
+    {% else %}
+    <p class="app-empty">Aucune intervention de groupe nécessaire pour le moment.</p>
+    {% endfor %}
+</div>
+
+<h2 class="app-section-title">Recommandations individuelles ({{ recommendations.individual_recommendations|length }})</h2>
+<div class="app-list">
+    {% for r in recommendations.individual_recommendations %}
+    <div class="app-card-pastel app-card-pastel--yellow">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+            <strong>{{ topic_label(r.topic) }}</strong>
+            <span class="app-badge {{ 'app-badge--risk' if r.priority == 'high' else 'app-badge--ai' }}">{{ r.priority }}</span>
+        </div>
+        <p style="margin:0.5rem 0 0; font-size:0.88rem;">{{ r.rationale }}</p>
+        <p style="margin:0.4rem 0 0; font-size:0.85rem; font-weight:600;">→ {{ r.suggested_action }}</p>
+    </div>
+    {% else %}
+    <p class="app-empty">Aucun élève à risque identifié pour le moment.</p>
+    {% endfor %}
+</div>
+{% endblock %}
