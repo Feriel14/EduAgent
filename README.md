@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # EduAgent — Full-stack MVP (Python + HTML/CSS)
 
 Plateforme d'IA agentique adaptative et explicable pour le tutorat intelligent
@@ -324,5 +323,4 @@ complet. Résumé :
 - MLflow tracking : hors scope de cette itération (voir section 13,
   "Scope trop large pour un stage").
 =======
-# EduAgent
->>>>>>> dd27845dca3334feaafe4dfa6bae253b80dccb7f
+
